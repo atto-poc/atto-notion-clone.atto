@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Block graph, document actor, query index, replica sync. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Model pages as ordered stable block IDs; implement insert/move/delete with cycle rejection and deterministic concurrent merge; derive table view index from blocks.
+
+### Executable acceptance workload
+Edit nested pages on two replicas, reconnect, compare block tree, reject move into descendant.
+
+### Formal obligations
+Acyclic block containment, convergent operations and index equivalence. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Edit latency, sync bytes and query time. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
